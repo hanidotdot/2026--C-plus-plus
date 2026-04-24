@@ -1,0 +1,89 @@
+#include<iostream>
+using namespace std;
+
+//code for operating on two 3x3 matrices
+	int m1[3][3],m2[3][3],m3[3][3],m4[3][3];
+void inputM1(){
+	int i,j;
+	cout<<"enter elemnts of first matrix:\n";
+	
+	for(i=0;i<3;i++)
+	{
+	for(j=0;j<3;j++)
+	{
+	cin>>m1[i][j];	
+	} 
+	} }
+	
+void inputM2()
+{
+	int i,j;
+	cout<<"enter elemnts of 2nd matrix:\n";
+	
+	for(i=0;i<3;i++)
+	{
+	for(j=0;j<3;j++)
+	{
+	cin>>m2[i][j];	
+	} }
+}
+
+void add(){
+	int i,j;
+
+	for(i=0;i<3;i++)
+	{
+	for(j=0;j<3;j++)
+	{
+		m3[i][j]=m1[i][j]+m2[i][j];
+    }	
+} }
+
+void multiply(){
+	int i,j,k;
+
+	for(i=0;i<3;i++)
+	{
+	for(j=0;j<3;j++)
+	{
+    for(k=0;k<3;k++)
+	{
+    	m4[i][j]=m4[3][3]+ m1[i][k]*m2[k][j];
+    	
+	}
+    }	
+} } 
+
+void display(){
+	int i,j;
+	cout<<"addition of 2 matrices:\n";
+	for(i=0;i<3;i++)
+	{
+	for(j=0;j<3;j++)
+	{
+		cout<<m3[i][j]<<" ";
+	}
+	cout<<"\n";
+   }
+	cout<<"multipliaction  of 2 matrices:\n";
+	for(i=0;i<3;i++)
+	{
+	for(j=0;j<3;j++)
+	{
+		cout<<m4[i][j]<<" ";
+   } 
+   cout<<"\n";
+   } 
+   }
+   
+
+int main()
+{
+	inputM1();
+	inputM2();
+	add();
+	multiply();
+	display();
+	return 0;
+	}
+	
