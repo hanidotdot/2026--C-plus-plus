@@ -1,0 +1,79 @@
+#include<iostream>
+using namespace std;
+
+//code for operating on two 3x3 matrices
+
+void input(int m[3][3]) //you can use this function to take input of as many matrices as u want but at a single time
+{
+	int i,j;
+	cout<<"enter elemnts of matrix:\n";
+	
+	for(i=0;i<3;i++)
+	{
+	for(j=0;j<3;j++)
+	{
+	cin>>m[i][j];	
+	} 
+	}
+	}
+	
+void add(int m1[3][3], int m2[3][3], int m3[3][3]) /*the 3rd matrix will also be given by the user for 
+the result to be stored in whatever other place(matrix) they need*/
+{
+	int i,j;
+	for(i=0;i<3;i++)
+  {
+	for(j=0;j<3;j++)
+	 {
+		m3[i][j]=m1[i][j]+m2[i][j];
+     }	
+  } 
+}
+
+void multiply(int m1[3][3], int m2[3][3], int m3[3][3])
+{
+	int i,j,k;
+	
+
+	for(i=0;i<3;i++)
+ {
+	for(j=0;j<3;j++)
+	{
+	    m3[i][j]=0; //keeps resetting all the elements of the product matrix to 0 to be safe from garbage values
+        for(k=0;k<3;k++)
+	  {
+    	m3[i][j]+= m1[i][k]*m2[k][j];
+	  }
+    }	
+ }
+} 
+
+void display(int result[3][3]) //the user would enter any matrix name here for its elements to be displayed
+{
+	int i,j;
+	
+	for(i=0;i<3;i++)
+	{
+	for(j=0;j<3;j++)
+	{
+		cout<<result[i][j]<<" ";
+	}
+	cout<<"\n";
+   }
+}
+   
+int main()
+{
+	int m1[3][3],m2[3][3],m3[3][3],m4[3][3];
+	input(m1);
+	input(m2);
+	add(m1,m2,m3);
+	multiply(m1,m2,m4);
+	cout<<"addition of two matrices:\n";
+	display(m3);
+	cout<<"multiplication of two matrices:\n";
+	display(m4);
+	
+	return 0;
+	}
+	
